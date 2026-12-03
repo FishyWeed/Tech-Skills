@@ -29,6 +29,11 @@ the temporary folder of the run (see "Start").
   tools that the project already has.
 - **Edit code with your file-edit tool, one change at a time.** Do not edit code with regex or search-and-replace
   scripts: they break on exact whitespace and on similar names. Formatters and linter fixes are safe to run.
+- **Use two terminals, each for its own job.** Run the search commands of `<skill>/references/stacks.md` (`grep`,
+  `find`, `wc` and the others in "Find the problems") in a POSIX shell: Git Bash on Windows, the normal shell on macOS
+  and Linux. Run the project's own commands (format, lint, type check, tests, build) in the user's default terminal:
+  the one that the AI profile names (see "Your AI profile"), or the usual one for the operating system if there is no
+  profile. Tell the user once which terminal runs which commands.
 - **Do not commit or push unless the user asks.** Do not make a branch unless the user asks.
 - **Add no AI traces to the project:** no notes, prompts, context files or AI names in the code, comments, config,
   `.gitignore` or commit messages.
@@ -46,7 +51,8 @@ user.
    folder? If yes, where is it?" If the user has none, skip this section.
 2. **Read** the profile's `README.md`, then only the files that this skill needs: the files that own the code structure
    (for example `architecture.md`) and the writing language (for example the files in `language/`), for the wording of
-   comments and names. Use the table in `README.md` to find them, because the file names can differ.
+   comments and names, and the file that names the user's terminal (for example `tools/local.md`). Use the table in
+   `README.md` to find them, because the file names can differ.
 3. **Which rules win.** The profile's Level 5 and Level 4 rules win over this skill. At Level 3 and lower, this skill's
    rules win for its own job. If a profile rule stops a step of this skill, tell the user.
 4. **Keep the profile private.** Do not copy profile content into this skill folder, the project or a commit, and do not

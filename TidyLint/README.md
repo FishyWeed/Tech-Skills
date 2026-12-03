@@ -45,6 +45,10 @@ same thing.
 
 ## How a run works
 
+![How a TidyLint run works](docs/workflow.drawio.svg)
+
+The diagram is a draw.io file: open `docs/workflow.drawio.svg` in draw.io to edit it.
+
 ```text
 Start                          Passes (each one is a reviewable step)          Finish
 -----                          --------------------------------------          ------
@@ -341,8 +345,10 @@ the official formatter of the language and its most used linter, and sets them t
 - It adds no AI notes, prompts or files to your project.
 - Your project's own guide wins over the skill. If they conflict, it follows your project and tells you.
 - If you have an AI profile (a folder of your own rules, found through the environment variable `AI_PROFILE`), it reads
-  the files that own code structure and your writing language, and follows them. The profile's Level 5 and Level 4
-  rules win over the skill.
+  the files that own code structure, your writing language and your terminal, and follows them. The profile's Level 5
+  and Level 4 rules win over the skill.
+- It runs its search commands in a POSIX shell (Git Bash on Windows), and your project's own commands (format, lint,
+  tests) in your default terminal.
 
 ## Privacy
 
@@ -394,6 +400,7 @@ the progress file stay in the system temporary folder.
 | [references/stacks.md](references/stacks.md) | The formatter, linter, size rules and dead-code finder for each language, and the commands that find the problems |
 | [references/proof.md](references/proof.md) | The behavior snapshot for each project type |
 | [SETUP.md](SETUP.md) | People: install, use, update and remove |
+| [docs/workflow.drawio.svg](docs/workflow.drawio.svg) | The diagram of a run in this README (a draw.io file) |
 | [AGENTS.md](AGENTS.md) | Other agents: where to start |
 | [LICENSE](LICENSE) | MIT |
 
