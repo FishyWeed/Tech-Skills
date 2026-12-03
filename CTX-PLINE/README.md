@@ -107,6 +107,7 @@ CTX-PLINE/
   hooks/         one folder per harness: claude, gemini, codex, any (no hooks)
   reference/     storage, compression, ranking and measured token costs
   tests/         offline unit tests: python -m unittest discover CTX-PLINE/tests
+  docs/          workflow.drawio.svg, the diagram of a session (a draw.io file)
 ```
 
 ## About CTX-PLINE (for people)
@@ -116,6 +117,10 @@ This part is for people who want to know what the skill does. A model does not n
 CTX-PLINE gives a software project a memory that lasts across sessions, models and tools. A new session starts with
 what earlier sessions decided and learned. You do not explain the project again, and the model does not search the
 code again to find old decisions. The memory lives in the project as plain files, so it travels with the code in git.
+
+![A session with CTX-PLINE](docs/workflow.drawio.svg)
+
+The diagram is a draw.io file: open `docs/workflow.drawio.svg` in draw.io to edit it.
 
 ### What it keeps
 
