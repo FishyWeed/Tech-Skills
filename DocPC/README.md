@@ -32,8 +32,6 @@ Each output is its own pipeline. One command runs all of its steps and ends with
 
 ![How DocPC works](docs/workflow.drawio.svg)
 
-The diagram is a draw.io file: open `docs/workflow.drawio.svg` in draw.io to edit it.
-
 1. **Setup (first run only).** The skill runs its setup (`SETUP.md`). It checks your computer and asks you to choose:
    - **Clean slate:** generic defaults. You give no files.
    - **University:** you give a sample of your university's usual documents (a lecturer's template or a past
