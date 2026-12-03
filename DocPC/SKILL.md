@@ -27,6 +27,24 @@ In this file, `<skill>` is the folder that holds this file.
   - Do not update all fields in Word: that resets form fields in a cover. Update only the contents and the lists (`assemble.ps1` does).
 - **Do not read `<skill>/dev/` when you use the skill.** It is for the development of the skill only.
 
+## Your AI profile
+
+Some users keep an **AI profile**: a folder of their own rules for AI tools, with a `README.md` that has a "Which file
+owns what" table (for example a profile made with PAPC). If the user has one, follow it, so that the work fits the
+user.
+
+1. **Find the profile.** Use the folder in the environment variable `AI_PROFILE`. If it is not set, use the profile path
+   in this skill's `local/setup.md`, if it has one. If neither exists, ask the user once: "Do you have an AI profile
+   folder? If yes, where is it?" If the user has none, skip this section.
+2. **Read** the profile's `README.md`, then only the files that this skill needs: the file that holds the personal
+   details (for example `about-me.md`) and the files that own the writing language, the tone and the voice (for example
+   the files in `language/` and `voice.md`). Use the table in `README.md` to find them, because the file names can
+   differ.
+3. **Which rules win.** The profile's Level 5 and Level 4 rules win over this skill. At Level 3 and lower, this skill's
+   rules win for its own job. If a profile rule stops a step of this skill, tell the user.
+4. **Keep the profile private.** Do not copy profile content into this skill folder, the project or a commit, and do not
+   send it to an external service.
+
 ## Start
 
 Do these steps in this order when the skill starts.
@@ -45,7 +63,7 @@ Do these steps in this order when the skill starts.
    - `Outputs/`: only the finished files (`.docx`, `.pdf`, `.xlsx`).
 3. **Ask the user to put the files in `Inputs/`:** the assignment brief, the rubric, the lecturer's template, samples and any notes. Wait until the user says that the files are in.
 4. **Get the user's details** (name, student ID, email, university, programme, intake) from the source in `local/setup.md`:
-   - A profile folder: read its `about-me.md` (or the file that holds the details), and the writing-style files that the setup names.
+   - The AI profile (see "Your AI profile"): read the file that holds the details, and the writing-style files.
    - `local/me.md`: read it.
    - Chat: ask the user for the details, as bullet points, or for a `.md` file that holds them.
 5. **Read every file in `Inputs/`.** Find the required sections and their order, the marking points, the minimum counts (pages, words, diagrams, meetings), the cover and the deadline.
@@ -203,7 +221,8 @@ run the pipeline again.
 
 ## Writing rules
 
-- Use the writing style in `local/setup.md`. If the user's profile has writing-style files, follow them.
+- Follow the writing-style files of the AI profile (see "Your AI profile"). If there is no profile, use the writing
+  style in `local/setup.md`.
 - If not, use ASD-STE100 Simplified Technical English: short sentences (at most 20 words for an instruction, 25 for a description), active voice, simple tenses, one meaning for each word.
 - Follow the heading order and the numbering of the lecturer's template.
 - Use team wording (for example "the project team", never "I") only when the user asks for it. If not, use the voice that the brief or the template asks for, or a neutral, impersonal style.

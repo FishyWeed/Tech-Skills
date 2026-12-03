@@ -35,7 +35,8 @@ In this file, `<skill>` is the folder that holds this file.
    - **Option 2: University.** DocPC learns the usual documents of the user's university, from a sample that the user gives.
 
 3. **Ask where the user's details come from** (name, ID, email, institution, programme, intake). Give two choices:
-   - a profile folder: record its path. At each build, read its `about-me.md` (or the file that holds the details).
+   - an AI profile folder: record its path, or write "`AI_PROFILE`" if the environment variable `AI_PROFILE` holds it.
+     At each build, read the file that holds the details (for example `about-me.md`).
    - chat: ask the user for the details at each build. Do not record them unless the user asks you to.
    - If the user asks you to keep the details in the skill, write them to `<skill>/local/me.md` (a table of the
      details, and the file that they come from). Never write passwords or national ID numbers.
