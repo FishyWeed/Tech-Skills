@@ -78,8 +78,24 @@ Last, I connected them. Every skill now finds my profile through the `AI_PROFILE
 
 ## Get the skills
 
+### Recommended: let your AI set it up
+
+Paste this into your AI tool (Claude Code, Codex CLI, Gemini CLI, Cursor or any agent that can run commands):
+
+```text
+Read https://github.com/FishyWeed/Tech-Skills and set up the skills for me.
+Follow https://raw.githubusercontent.com/FishyWeed/Tech-Skills/main/.github/SETUP.md
+```
+
+It checks your computer, gets the skills and asks which ones you want: your AI profile first (PAPC, the base), then
+the optional skills (CTX-PLINE is recommended too). It asks before each change outside the skills folder, and it never
+asks for a password. The steps are in [SETUP.md](SETUP.md).
+
+### By hand
+
 ```bash
 git clone https://github.com/FishyWeed/Tech-Skills.git
 ```
 
-Then follow the `README.md` in the folder of the skill that you want. It has the full details and the install steps.
+Then follow the `README.md` in the folder of each skill that you want, in the order of the table above. It has the full
+details and the install steps.
