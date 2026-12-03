@@ -16,7 +16,9 @@ model must show the same screens in the same order, so that the session is the s
 Every screen has these parts, in this order:
 
 1. **The breadcrumb**: the path of screens to this one, in bold, for example **Update › language › English**. In the
-   `new` mode, add the step, for example **New › language › English · question 2 of 5**.
+   `new` mode, add the step, for example **New › language › English · question 2 of 5**. Count only the screens that
+   you show: when a screen is skipped (for example the spelling screen for a language other than English), the
+   total goes down.
 2. **The tree**, as `tree.md` says. The screen says which tree to show.
 3. **The overview**, only on screens that define one: what is built in this part, one line per item.
 4. **The question**, in one or two short sentences.

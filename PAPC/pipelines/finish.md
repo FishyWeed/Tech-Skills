@@ -16,6 +16,6 @@ Every pipeline of the `edit` mode ends here.
    - The levels column of each changed file, from the levels that the file now has.
    - A row and a read-step entry for an added file; remove them for a removed file.
    - Change nothing else in `README.md`.
-4. **Run the checks** in `reference/checks.md`, and fix each problem with the person.
+4. **Check the profile** as `modes/check.md` says (the script, or by reading), and fix each problem with the person.
 5. **Show the full tree.** Mark the changed files `[x]` again, and remove a deleted file from the tree.
 6. **Report** in two or three lines: which files changed and which rules changed.

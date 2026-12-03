@@ -8,6 +8,7 @@
    - `<READ-ALWAYS>`: the chosen modules from the "Core" group, in the order of the tree, joined as a list with "and"
      before the last one and no comma before "and".
    - `<READ-WHEN>`: one line for each chosen file that is read only when needed. Leave the part out if there is none.
-   - `<ROWS>`: one row for each chosen file. Take "It owns" from the `Owns:` line of the module's `template.md`. Take
-     the levels from the level headings that the written file has.
+   - `<ROWS>`: one row for each chosen file. Take "It owns" from the `Owns:` line of the module's `template.md`. For a
+     language file, write the language name instead of "one language" (for example "The rules for writing in English:
+     ..."). Take the levels from the level headings that the written file has.
 3. Show both drafts and get the person's approval, as for every module.

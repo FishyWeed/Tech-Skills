@@ -21,7 +21,7 @@ current folder.
   2. See or update my profile (recommended if a profile was found)
   3. Migrate my profile to the latest format (recommended instead of 2 if the profile has an old part, for example
      one `language.md` file instead of the `language/` folder)
-  4. Check my profile (not built yet)
+  4. Check my profile
   5. Import rules that I already have (not built yet)
   0. Stop
 - Answer line: "Answer with a number."
@@ -31,5 +31,6 @@ current folder.
 | 1 | `modes/new.md` |
 | 2 | `modes/edit.md` |
 | 3 | `pipelines/migrate.md` |
-| 4, 5 | Say "This part is not built yet." and show S1 again. |
+| 4 | `modes/check.md` |
+| 5 | Say "This part is not built yet." and show S1 again. |
 | 0 | Stop. |

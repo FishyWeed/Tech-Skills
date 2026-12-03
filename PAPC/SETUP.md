@@ -7,7 +7,8 @@ This file is for people. It tells you how to get the skill, install it, use it, 
 
 - A model or agent that can read and write files. In a chat with no file access, PAPC shows each file as a block that
   you save yourself.
-- Nothing else: no packages, no network and no scripts.
+- Python 3 only for the check script (`checks/check.py`). Without it, the model checks the profile by reading it.
+- Nothing else: no packages and no network.
 
 ## 1. Get the skill
 

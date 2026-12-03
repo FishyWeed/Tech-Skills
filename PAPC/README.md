@@ -4,13 +4,15 @@ PAPC is an AI skill that helps you build your own **AI profile**: a folder of pl
 or agent reads first. With it, every tool works the way you want: your safety rules, your language and tone, the shape
 of replies and your way of working.
 
-Status: beta. The `new`, `edit` and `migrate` modes and the core modules are built. More modes and modules are planned.
+Status: beta. The `new`, `edit`, `migrate` and `check` modes and the core modules are built. More modes and modules
+are planned.
 To install it, follow [SETUP.md](SETUP.md).
 
 ## How it works
 
 1. Start the skill (`/papc` in Claude Code, or tell any agent to read `SKILL.md` in this folder).
-2. Pick from the menu: build a new profile, see and update the one you have, or migrate it to the latest format.
+2. Pick from the menu: build a new profile, see and update the one you have, migrate it to the latest format or check
+   it.
 3. Answer the screens. Each screen has a breadcrumb (for example **Update › language › English**), the tree of your
    profile and numbered options. You answer with a number or your own words.
 4. Review each change before PAPC writes it. PAPC writes only what you accept.
@@ -45,9 +47,10 @@ touches one file and nothing else.
 | New | `/papc new` | Builds a profile from zero, one screen at a time |
 | Edit | `/papc edit`, or "change my spelling rule" | Shows what a part holds (what it is based on, the current choices, the rules by level) and changes one part: a rule's wording or level, a new or removed rule, one part of a module again, a new or removed module |
 | Migrate | `/papc migrate` | Brings an older profile to the latest format. It moves and splits rules, and adds or changes none. |
+| Check | `/papc check` | Checks the profile (every file in the table, the levels, no rule in two files, no secrets, no broken paths) and helps you fix each problem |
 
-Planned: `check` (a script that checks a profile), `import` (start from the rules that you already have), `discover`
-(find new facts about you in your notes) and `connect` (point your tools to the profile).
+Planned: `import` (start from the rules that you already have), `discover` (find new facts about you in your notes)
+and `connect` (point your tools to the profile).
 
 ## Let other skills read your profile
 
@@ -64,6 +67,9 @@ and Level 4 rules win over the skill.
 | `modules/<module>/` | `template.md` (the profile file), `interview.md` (the screens of the `new` mode), `edit.md` (the screens of the `edit` mode) |
 | `pipelines/` | One file for each kind of change, `migrate.md` and `finish.md` |
 | `reference/` | The screen format, the tree, the profile format and the checks |
+| `checks/check.py` | The checks as a script: `python checks/check.py "<your profile>"` (Python 3, no packages) |
+| `tests/` | Tests for the script: `python -B -m unittest discover -s tests` |
+| `examples/Example AI Profile/` | A complete example profile for a made-up person |
 
 ## Privacy
 

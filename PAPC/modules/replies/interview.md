@@ -25,7 +25,8 @@ Ask: "How much should replies explain?"
 3. Explain everything in simple words
 4. Other: describe it
 
-Write the answer as one Level 2 rule. If a file in `language/` already has a rule about technical terms, do not repeat it.
+Write the answer as one Level 2 rule. If a file in `language/` already has a rule about technical terms, do not repeat
+it, and say: "This rule is already in `language/<language>.md`, so I do not add it again."
 
 ## Screen N-R3: suggested rules
 

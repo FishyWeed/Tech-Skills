@@ -12,6 +12,7 @@ The suggested level for the rules is Level 3, and Level 2 for the rules marked s
 ## Screen N-L0: which languages
 
 - Breadcrumb: **New › language**
+- Tree: `language/` only, with `tone.md` marked `[ ]`. Add each language file as `[ ]` after the answer.
 - Question: "Which languages do you write in with AI? Each language gets its own file."
 - Options:
   1. English (recommended)

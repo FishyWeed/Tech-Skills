@@ -71,7 +71,8 @@ For each module:
 
 ## Check
 
-Before the final screen, run the checks in `reference/checks.md`, and fix each problem with the person.
+Before the final screen, check the profile as `modes/check.md` says (the script, or by reading), and fix each
+problem with the person.
 
 ## Screen N9: done
 

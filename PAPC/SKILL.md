@@ -40,7 +40,7 @@ that mode.
 | New | `/papc new` | `<skill>/modes/new.md` | Built |
 | Edit | `/papc edit`, "change my spelling rule", "what is in my language file?" | `<skill>/modes/edit.md` | Built |
 | Migrate | `/papc migrate`, "update my profile to the latest format" | `<skill>/pipelines/migrate.md` | Built |
-| Check | `/papc check` | - | Planned |
+| Check | `/papc check` | `<skill>/modes/check.md` (script: `<skill>/checks/check.py`) | Built |
 | Import | `/papc import` | - | Planned |
 | Discover | `/papc discover`: find new facts about the person in their notes and chats | - | Planned |
 | Connect | `/papc connect` | - | Planned |
@@ -55,6 +55,8 @@ If the person asks for a planned mode, say "This part is not built yet." and sho
 | `modules/<module>/` | `template.md` (the file to write), `interview.md` (the screens of the `new` mode) and `edit.md` (the screens and rules of the `edit` mode). `base` has `AGENTS.template.md` and `README.template.md` instead of `template.md`. |
 | `pipelines/` | The steps for each kind of change in the `edit` mode, and `finish.md`, which ends every change |
 | `reference/` | `interview.md` (the screen format), `tree.md` (the tree), `profile-format.md` (what every profile has) and `checks.md` |
+| `checks/`, `tests/` | `check.py` (the six checks as a script, Python 3, no packages) and its tests |
+| `examples/` | `Example AI Profile/`: a profile for a made-up person, built with the `new` mode. Use it as a model of the format. |
 
 Read `reference/profile-format.md` before you write a profile file.
 
