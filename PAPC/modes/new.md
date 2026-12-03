@@ -49,15 +49,24 @@ module.
   2. `language/`: how you write in each language, and your tone in each context (recommended)
   3. `replies.md`: how replies look (recommended)
   4. `work.md`: how an AI should do the work (recommended)
+  5. `voice.md`: how you sound when you tell a story or write to people
+  6. `architecture.md`: how your code is structured
+  7. `preferences.md`: how the products that an AI builds for you look and behave
+  8. `develop.md` and `tools/SDK/`: the order of work in a software project, and the SDKs to think about
+  9. `tools/local.md`: your terminal and the tools on your computer that an AI can use (recommended)
+  10. `tools/MCP/`: the MCP servers that you use
+  11. `about-me.md`: your details for documents and forms
+  12. `tech/`: your own tech projects and skills
   0. Back
-- Answer line: "Answer with the numbers you want (`1,2,3,4`), or `all`."
+- Answer line: "Answer with the numbers you want (`1,2,3,4`), or `all`. You can add more parts later."
 
 Then show the full tree with every chosen file marked `[ ]`.
 
 ## Build each module
 
-Build the modules in this order: `meter`, `safety`, `language` (the language files, then `tone`), `replies`, `work`
-and `base` last. Leave out the modules that the person did not choose.
+Build the modules in this order: `meter`, `safety`, `language` (the language files, then `tone`), `voice`, `replies`,
+`work`, `architecture`, `preferences`, `develop`, `tools`, `mcp`, `about-me`, `tech` and `base` last. Leave out the modules
+that the person did not choose.
 
 For each module:
 

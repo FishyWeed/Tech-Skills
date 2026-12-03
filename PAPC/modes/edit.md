@@ -45,6 +45,13 @@ Show this screen only if `modes/start.md` did not find a profile.
 | `language/`, or one `language.md` | Screen L1, or L2 for one `language.md` (`modules/language/edit.md`) |
 | `replies.md` | Screen RP1 (`modules/replies/edit.md`) |
 | `work.md` | Screen WK1 (`modules/work/edit.md`) |
+| `voice.md`, `voice-samples.md` | Screen VC1 (`modules/voice/edit.md`) |
+| `architecture.md` | Screen AR1 (`modules/architecture/edit.md`) |
+| `preferences.md` | Screen PF1 (`modules/preferences/edit.md`) |
+| `develop.md` | Screen DV1 (`modules/develop/edit.md`) |
+| `tools/` (local tools, SDKs, MCP servers), or an old `tools.md`, `SDK/` or `MCP/` | Screen TL1 (`modules/tools/edit.md`) |
+| `about-me.md` | Screen AM1 (`modules/about-me/edit.md`) |
+| `tech/` | Screen TC1 (`modules/tech/edit.md`) |
 | Any other file or folder (a module of the person's own) | Screen G1 |
 | Add a module | `pipelines/add-module.md` |
 | Remove a module | `pipelines/remove-module.md` |

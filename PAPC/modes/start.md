@@ -22,7 +22,9 @@ current folder.
   3. Migrate my profile to the latest format (recommended instead of 2 if the profile has an old part, for example
      one `language.md` file instead of the `language/` folder)
   4. Check my profile
-  5. Import rules that I already have (not built yet)
+  5. Import rules that I already have (from `CLAUDE.md`, `AGENTS.md`, editor rules or custom instructions)
+  6. Find new things about me in my notes and chats
+  7. Connect my tools to my profile
   0. Stop
 - Answer line: "Answer with a number."
 
@@ -32,5 +34,7 @@ current folder.
 | 2 | `modes/edit.md` |
 | 3 | `pipelines/migrate.md` |
 | 4 | `modes/check.md` |
-| 5 | Say "This part is not built yet." and show S1 again. |
+| 5 | `modes/import.md` |
+| 6 | `modes/discover.md` |
+| 7 | `modes/connect.md` |
 | 0 | Stop. |

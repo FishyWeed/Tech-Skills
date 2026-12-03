@@ -53,14 +53,18 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(self.numbers(), [2])
 
     def test_inline_levels_count(self):
-        (self.profile / "about-me.md").write_text("# About me\n\n- Level 3: Copy names and dates word for word.\n",
-                                                   encoding="utf-8")
-        self.edit("README.md", "| `work.md` |", "| `about-me.md` | My details for documents | 3 |\n| `work.md` |")
+        (self.profile / "notes.md").write_text("# Notes\n\n- Level 3: Copy names and dates word for word, as I wrote them.\n",
+                                                encoding="utf-8")
+        self.edit("README.md", "| `work.md` |", "| `notes.md` | My notes for documents | 3 |\n| `work.md` |")
         self.assertEqual(self.numbers(), [])
+
+    def test_table_levels_out_of_order(self):
+        self.edit("README.md", "choices, commits and progress | 4, 3, 2 |", "choices, commits and progress | 2, 4, 3 |")
+        self.assertEqual(self.numbers(), [2])
 
     def test_levels_out_of_order(self):
         self.edit("work.md", "## Level 4: MANDATORY", "## Level 1: PREFERENCE")
-        self.edit("README.md", "| 4, 3, 2 |", "| 3, 2, 1 |")
+        self.edit("README.md", "choices, commits and progress | 4, 3, 2 |", "choices, commits and progress | 3, 2, 1 |")
         self.assertEqual(self.numbers(), [3])
 
     def test_same_rule_in_two_files(self):
@@ -76,15 +80,25 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(self.numbers(), [5])
 
     def test_readme_names_missing_file(self):
-        self.edit("README.md", "3. Apply these rules", "Read `tools.md` only when a task can use my tools.\n\n3. Apply these rules")
+        self.edit("README.md", "3. Apply these rules", "Read `notes.md` only when a task needs my notes.\n\n3. Apply these rules")
         self.assertEqual(self.numbers(), [6])
 
     def test_private_project_folder_is_skipped(self):
-        projects = self.profile / "tech"
-        projects.mkdir()
-        (projects / "README.md").write_text("- Level 5: A rule of a project of its own, for the test.\n", encoding="utf-8")
-        self.edit("README.md", "| `work.md` |", "| `tech/` | My projects | - |\n| `work.md` |")
+        project = self.profile / "tech" / "my-skill"
+        project.mkdir()
+        (project / "SKILL.md").write_text("- Level 5: A rule of a project of its own, for the test.\n", encoding="utf-8")
         self.assertEqual(self.numbers(), [])
+
+    def test_file_in_a_listed_subfolder_is_covered(self):
+        sdk = self.profile / "tools" / "SDK" / "Data"
+        sdk.mkdir(parents=True)
+        (sdk / "db-sdk.md").write_text("# DB SDK\n\n## Level 2: DEFAULT\n\n- Use the database SDK for every query of the app.\n",
+                                       encoding="utf-8")
+        self.assertEqual(self.numbers(), [])  # covered by the tools/SDK/ row
+        unlisted = self.profile / "tools" / "notes"
+        unlisted.mkdir()
+        (unlisted / "x.md").write_text("# Notes\n", encoding="utf-8")
+        self.assertIn(1, self.numbers())
 
     def test_script_uses_ai_profile_and_exit_codes(self):
         script = SKILL / "checks" / "check.py"

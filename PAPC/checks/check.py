@@ -38,6 +38,12 @@ def rules(text):
     return {" ".join(b.split()).lower() for b in BULLET.findall(text) if len(b.strip()) >= MIN_RULE}
 
 
+def covered(rel, listed):
+    """A file is covered by its own row, or by a row of a folder that holds it (for example `tools/SDK/`)."""
+    parts = rel.split("/")
+    return any("/".join(parts[:i]) in listed for i in range(1, len(parts) + 1))
+
+
 def find_profile(arg):
     for candidate in (arg, os.environ.get("AI_PROFILE"), os.getcwd()):
         if candidate and (Path(candidate) / "README.md").is_file():
@@ -58,7 +64,10 @@ def check(root):
         if not path.exists():
             problems.append((1, f"`{name}` is in the table, but the file does not exist"))
             continue
-        want = set() if cell.strip() == "-" else {x.strip() for x in cell.split(",")}
+        listed_levels = [] if cell.strip() == "-" else [x.strip() for x in cell.split(",")]
+        want = set(listed_levels)
+        if listed_levels != sorted(listed_levels, reverse=True):
+            problems.append((2, f"`{name}`: the levels in the table are not highest first ({cell.strip()})"))
         if path.is_dir() and not want:
             continue  # a folder with "-" holds projects with rules of their own
         files = [path] if path.is_file() else sorted(path.rglob("*.md"))
@@ -83,7 +92,7 @@ def check(root):
             if not any(n.startswith(item.name + "/") for n in listed):
                 problems.append((1, f"`{item.name}/` has no row in the table"))
             else:
-                problems += [(1, f"`{n}` has no row in the table") for n in inner if n not in listed]
+                problems += [(1, f"`{n}` has no row in the table") for n in inner if not covered(n, listed)]
 
     for rule, files in sorted(owner_of.items()):
         if len(files) > 1:

@@ -24,8 +24,8 @@ that holds this file, `<profile>` is the profile folder and "the person" is the 
 - **Do not ask for passwords, keys, tokens or government ID numbers**, and do not write them into the profile.
 - **Voice samples must be the person's own writing.** If a module asks for samples of the person's writing, ask the
   person to confirm that they wrote each sample themselves, not an AI.
-- **Change no global settings.** Do not edit the global files of a tool (for example `~/.claude/CLAUDE.md`). Tell the
-  person how to point the tool to the profile, and let them do it.
+- **Change no global settings without a yes.** Edit the global files of a tool (for example `~/.claude/CLAUDE.md`) or
+  an environment variable only in `modes/connect.md`, after the person says yes to that change.
 
 ## Start here
 
@@ -41,18 +41,16 @@ that mode.
 | Edit | `/papc edit`, "change my spelling rule", "what is in my language file?" | `<skill>/modes/edit.md` | Built |
 | Migrate | `/papc migrate`, "update my profile to the latest format" | `<skill>/pipelines/migrate.md` | Built |
 | Check | `/papc check` | `<skill>/modes/check.md` (script: `<skill>/checks/check.py`) | Built |
-| Import | `/papc import` | - | Planned |
-| Discover | `/papc discover`: find new facts about the person in their notes and chats | - | Planned |
-| Connect | `/papc connect` | - | Planned |
-
-If the person asks for a planned mode, say "This part is not built yet." and show screen S1.
+| Import | `/papc import`, "use my CLAUDE.md as a start" | `<skill>/modes/import.md` | Built |
+| Discover | `/papc discover`: find new facts about the person in their notes and chats | `<skill>/modes/discover.md` | Built |
+| Connect | `/papc connect`: point the person's tools to the profile | `<skill>/modes/connect.md` | Built |
 
 ## The parts of the skill
 
 | Folder | What it holds |
 | --- | --- |
 | `modes/` | One file for each mode, with its screens |
-| `modules/<module>/` | `template.md` (the file to write), `interview.md` (the screens of the `new` mode) and `edit.md` (the screens and rules of the `edit` mode). `base` has `AGENTS.template.md` and `README.template.md` instead of `template.md`. |
+| `modules/<module>/` | `template.md` (the file to write), `interview.md` (the screens of the `new` mode) and `edit.md` (the screens and rules of the `edit` mode). `base` has `AGENTS.template.md` and `README.template.md` instead of `template.md`; `tech` also has `adding-a-project.template.md`, `mcp` has `server.template.md`, and `tools` has `index.template.md`. |
 | `pipelines/` | The steps for each kind of change in the `edit` mode, and `finish.md`, which ends every change |
 | `reference/` | `interview.md` (the screen format), `tree.md` (the tree), `profile-format.md` (what every profile has) and `checks.md` |
 | `checks/`, `tests/` | `check.py` (the six checks as a script, Python 3, no packages) and its tests |
@@ -71,6 +69,14 @@ Read `reference/profile-format.md` before you write a profile file.
 | `tone` | `language/tone.md` | Core, with `language` | Built |
 | `replies` | `replies.md` | Core | Built |
 | `work` | `work.md` | Core | Built |
+| `voice` | `voice.md`, and `voice-samples.md` if the person gives samples | Style | Built |
+| `architecture` | `architecture.md` | Development | Built |
+| `preferences` | `preferences.md` | Development | Built |
+| `develop` | `develop.md`, and `tools/SDK/<purpose>/<sdk>.md` for each SDK (templates in `modules/develop/sdk/`) | Development | Built |
+| `tools` | `tools/README.md` (the index of `tools/`) and `tools/local.md` (the terminal and local tools) | Tools | Built |
+| `mcp` | `tools/MCP/README.md`, and `tools/MCP/<purpose>/<server>.md` for each server | Tools | Built |
+| `about-me` | `about-me.md` | Personal | Built |
+| `tech` | `tech/README.md`, `tech/adding-a-project.md` | Extras | Built |
 
-More modules are planned (voice, architecture, preferences, about-me, develop with SDK files, tools and tech). If the
-person asks for one, say that it is not built yet.
+Each `template.md` starts with a comment: `Owns:` (the "It owns" text for the table) and `Read:` ("always", or the
+condition for "read only when"). The comment is not written to the profile.

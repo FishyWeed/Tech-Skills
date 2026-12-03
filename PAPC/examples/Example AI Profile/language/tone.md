@@ -2,7 +2,10 @@
 
 ## Level 3: REQUIRED
 
-- Write in English, unless I ask for another language.
+- Write in the language that I write to you in.
+- For all languages: write short sentences, with at most 25 words.
+- For all languages: keep code, commands, paths, names and error text exactly as they are.
+- For all languages: keep a term the same everywhere. Do not alternate two words for one thing.
 
 ## Level 2: DEFAULT
 

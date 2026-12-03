@@ -15,6 +15,7 @@ Every pipeline of the `edit` mode ends here.
 3. **Update `README.md`**, if the change needs it:
    - The levels column of each changed file, from the levels that the file now has.
    - A row and a read-step entry for an added file; remove them for a removed file.
+   - `tools/README.md`: a row for each part of `tools/` that exists (`modules/tools/index.template.md`).
    - Change nothing else in `README.md`.
 4. **Check the profile** as `modes/check.md` says (the script, or by reading), and fix each problem with the person.
 5. **Show the full tree.** Mark the changed files `[x]` again, and remove a deleted file from the tree.

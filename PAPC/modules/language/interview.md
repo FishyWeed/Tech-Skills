@@ -92,8 +92,9 @@ Question: "Which of these rules do you want in <LANGUAGE>?" Show the suggested r
 
 Answer line: "Answer `all`, the numbers you want, `none`, or add your own rule with `+`."
 
-If a second language file is built, do not repeat rules that apply to all languages (1 and 2): offer to put them in
-`language/tone.md` under "All languages" instead.
+If a rule would be the same in two language files (for example "Write short sentences, with at most 25 words."), keep
+it only once: in `language/tone.md`, at its level, as "For all languages: <the rule>". Remove it from the language
+files, and tell the person.
 
 ## Screen N-L5: citation style
 

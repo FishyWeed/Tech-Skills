@@ -16,6 +16,20 @@ every profile.
 A module can be a folder of files, for example `language/` with one file for each language and `tone.md`.
 Each file in a folder has its own row in the table, with its path (`language/english.md`).
 
+## The tools folder
+
+`tools/` holds what a model can use on the person's computers, in one place:
+
+| Path | Module | What it holds |
+| --- | --- | --- |
+| `tools/README.md` | `base` | The index: which part to read for which task |
+| `tools/local.md` | `tools` | The terminal on each operating system, and the local tools |
+| `tools/SDK/<purpose>/<sdk>.md` | `develop` | One file for each SDK |
+| `tools/MCP/README.md`, `tools/MCP/<purpose>/<server>.md` | `mcp` | The MCP servers |
+
+`README.md` of the profile has one read line for `tools/README.md`, and one table row for each file or folder in
+`tools/`. An older profile may have `tools.md`, `SDK/` and `MCP/` in its root: `pipelines/migrate.md` moves them.
+
 ## Files read in every session, and files read only when needed
 
 - A file that applies to all work goes in step 2 of the read steps in `README.md` (for example `safety.md`,

@@ -12,7 +12,8 @@ no rule.
   set".
 - Keep the files that PAPC does not know (the person's own modules). They need no migration.
 - Keep the level format that each file uses (`reference/profile-format.md`, "Levels").
-- Keep a copy of each file that is split or moved, as `<file>.removed`, until the person deletes it.
+- Keep a copy of each file that is split, as `<file>.removed`, until the person deletes it. A file or folder that only
+  moves, with no change in its text, needs no copy.
 
 ## Step 1: find what is old
 
@@ -23,6 +24,7 @@ for example:
 | --- | --- |
 | One `language.md` with the rules for one language and the tone table | `language/<language>.md` (writing style, spelling, punctuation, citations) and `language/tone.md` (choice of language, tone, rules for all languages) |
 | No "Based on:" line in a language file | A "Based on:" line, only when a rule already names the guide (for example ASD-STE100). Otherwise "my own rules". |
+| `tools.md`, `SDK/` and `MCP/` in the profile root | `tools/local.md`, `tools/SDK/` and `tools/MCP/`, with the index `tools/README.md` (`reference/profile-format.md`, "The tools folder") |
 | A path to a moved file in `README.md` or in another profile file | The new path |
 
 Search all files in the profile, and the folders inside it, for each old path. Files outside the profile that point
@@ -52,7 +54,7 @@ punctuation and a style guide go to the language file. Keep each rule under its 
 
 Show each new file before you write it if the person picked 3. Then run `finish.md`, with these additions:
 
-- Rename each split or moved file to `<file>.removed`. Do not delete it.
+- Rename each split file to `<file>.removed`. Do not delete it. Move the files that only move.
 - Change the paths in files outside the profile only for the changes that the person picked.
 - After the checks, compare the rules: every rule of the old files is in exactly one new file, with the same level.
   Report the count of rules before and after.

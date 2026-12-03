@@ -4,15 +4,18 @@ PAPC is an AI skill that helps you build your own **AI profile**: a folder of pl
 or agent reads first. With it, every tool works the way you want: your safety rules, your language and tone, the shape
 of replies and your way of working.
 
-Status: beta. The `new`, `edit`, `migrate` and `check` modes and the core modules are built. More modes and modules
-are planned.
+Status: beta. All modes and modules are built and tested by the maintainer (see "Modes" and "Modules").
 To install it, follow [SETUP.md](SETUP.md).
 
 ## How it works
 
+![How PAPC works](docs/workflow.drawio.svg)
+
+The diagram is a draw.io file: open `docs/workflow.drawio.svg` in draw.io to edit it.
+
 1. Start the skill (`/papc` in Claude Code, or tell any agent to read `SKILL.md` in this folder).
-2. Pick from the menu: build a new profile, see and update the one you have, migrate it to the latest format or check
-   it.
+2. Pick from the menu: build a new profile, see and update the one you have, migrate or check it, import the rules
+   that you already have, find new things about you, or connect your tools to the profile.
 3. Answer the screens. Each screen has a breadcrumb (for example **Update › language › English**), the tree of your
    profile and numbered options. You answer with a number or your own words.
 4. Review each change before PAPC writes it. PAPC writes only what you accept.
@@ -48,9 +51,21 @@ touches one file and nothing else.
 | Edit | `/papc edit`, or "change my spelling rule" | Shows what a part holds (what it is based on, the current choices, the rules by level) and changes one part: a rule's wording or level, a new or removed rule, one part of a module again, a new or removed module |
 | Migrate | `/papc migrate` | Brings an older profile to the latest format. It moves and splits rules, and adds or changes none. |
 | Check | `/papc check` | Checks the profile (every file in the table, the levels, no rule in two files, no secrets, no broken paths) and helps you fix each problem |
+| Import | `/papc import` | Starts from the rules that you already have: `CLAUDE.md`, `AGENTS.md`, editor rules or custom instructions. You pick each rule. |
+| Discover | `/papc discover` | Finds new habits and facts about you in your project notes and chats, with your own words as evidence. You pick what goes in. |
+| Connect | `/papc connect` | Points your tools to the profile (Claude Code, Codex CLI, Gemini CLI, Cursor, `AI_PROFILE`), after your yes for each change |
 
-Planned: `import` (start from the rules that you already have), `discover` (find new facts about you in your notes)
-and `connect` (point your tools to the profile).
+## Modules
+
+| Group | Files in your profile |
+| --- | --- |
+| Always | `AGENTS.md`, `README.md`, `meter.md` |
+| Core (recommended) | `safety.md`, `language/` (one file for each language, and `tone.md`), `replies.md`, `work.md` |
+| Style | `voice.md` (how you sound), `voice-samples.md` (texts that you wrote yourself) |
+| Development | `architecture.md`, `preferences.md`, `develop.md` (the steps of a software project) |
+| Personal | `about-me.md`: your details for documents and forms, read only when a task needs them |
+| Tools | `tools/`: `local.md` (your terminal and local tools), `SDK/` (the SDKs that you use, for example the UI SDK and the AI SDK) and `MCP/` (your MCP servers) |
+| Extras | `tech/` (your own projects and skills) |
 
 ## Let other skills read your profile
 
@@ -70,6 +85,7 @@ and Level 4 rules win over the skill.
 | `checks/check.py` | The checks as a script: `python checks/check.py "<your profile>"` (Python 3, no packages) |
 | `tests/` | Tests for the script: `python -B -m unittest discover -s tests` |
 | `examples/Example AI Profile/` | A complete example profile for a made-up person |
+| `docs/workflow.drawio.svg` | The diagram in this README (a draw.io file) |
 
 ## Privacy
 

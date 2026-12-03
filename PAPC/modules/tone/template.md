@@ -5,7 +5,8 @@ rules, and leave this comment out of the written file. -->
 
 ## Level 3: REQUIRED
 
-<RULES-3: the rule from screen N-T1 about which language to use, and the rules for all languages, if any.>
+<RULES-3: the rule from screen N-T1 about which language to use, then the rules for all languages, if any, each as
+"For all languages: <the rule>".>
 
 ## Level 2: DEFAULT
 
