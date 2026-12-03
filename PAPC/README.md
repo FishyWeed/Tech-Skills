@@ -11,8 +11,6 @@ To install it, follow [SETUP.md](SETUP.md).
 
 ![How PAPC works](docs/workflow.drawio.svg)
 
-The diagram is a draw.io file: open `docs/workflow.drawio.svg` in draw.io to edit it.
-
 1. Start the skill (`/papc` in Claude Code, or tell any agent to read `SKILL.md` in this folder).
 2. Pick from the menu: build a new profile, see and update the one you have, migrate or check it, import the rules
    that you already have, find new things about you, or connect your tools to the profile.
