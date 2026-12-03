@@ -35,6 +35,23 @@ the temporary folder of the run (see "Start").
 - **Remember nothing about the project.** Write nothing about it in `<skill>`, in your memory or anywhere outside the
   project and `<tmp>`. Each run starts from the project alone. Delete `<tmp>` at the end.
 
+## Your AI profile
+
+Some users keep an **AI profile**: a folder of their own rules for AI tools, with a `README.md` that has a "Which file
+owns what" table (for example a profile made with PAPC). If the user has one, follow it, so that the work fits the
+user.
+
+1. **Find the profile.** Use the folder in the environment variable `AI_PROFILE`. If it is not set, use the profile path
+   in this skill's `local/setup.md`, if it has one. If neither exists, ask the user once: "Do you have an AI profile
+   folder? If yes, where is it?" If the user has none, skip this section.
+2. **Read** the profile's `README.md`, then only the files that this skill needs: the files that own the code structure
+   (for example `architecture.md`) and the writing language (for example the files in `language/`), for the wording of
+   comments and names. Use the table in `README.md` to find them, because the file names can differ.
+3. **Which rules win.** The profile's Level 5 and Level 4 rules win over this skill. At Level 3 and lower, this skill's
+   rules win for its own job. If a profile rule stops a step of this skill, tell the user.
+4. **Keep the profile private.** Do not copy profile content into this skill folder, the project or a commit, and do not
+   send it to an external service.
+
 ## Modes
 
 The user names the mode in words or after the command. The scope (folders or files) can go with every mode.

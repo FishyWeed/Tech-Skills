@@ -340,6 +340,9 @@ the official formatter of the language and its most used linter, and sets them t
 - It does not commit, push or make a branch unless you ask.
 - It adds no AI notes, prompts or files to your project.
 - Your project's own guide wins over the skill. If they conflict, it follows your project and tells you.
+- If you have an AI profile (a folder of your own rules, found through the environment variable `AI_PROFILE`), it reads
+  the files that own code structure and your writing language, and follows them. The profile's Level 5 and Level 4
+  rules win over the skill.
 
 ## Privacy
 
