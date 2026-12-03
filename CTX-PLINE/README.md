@@ -120,8 +120,6 @@ code again to find old decisions. The memory lives in the project as plain files
 
 ![A session with CTX-PLINE](docs/workflow.drawio.svg)
 
-The diagram is a draw.io file: open `docs/workflow.drawio.svg` in draw.io to edit it.
-
 ### What it keeps
 
 | Kind | ID | Example |
