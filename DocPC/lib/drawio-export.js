@@ -2,11 +2,33 @@
 // So an edit made in draw.io (desktop or app.diagrams.net) reaches the report: edit the .drawio, then run its pipeline again.
 // Usage by hand: node drawio-export.js [name ...]   (in Source/; no names = all files in drawio/)
 // The diagram stays on this computer: the page only downloads the viewer script from viewer.diagrams.net.
-const fs = require('fs'), { execFileSync } = require('child_process');
+const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
 const { src } = require('./paths.js');
 const { unescapeXml } = require('./xml.js');
 
 const EDGE = process.env.EDGE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+// A profile of its own, so that an Edge window that is open cannot take over the headless run.
+const PROFILE = path.join(os.tmpdir(), 'docpc-edge');
+const NO_SVG = 'no SVG from the viewer (check the internet connection: the page loads viewer.diagrams.net)';
+const psQuote = s => `'${String(s).replace(/'/g, "''")}'`;
+
+// Runs headless Edge on a page and returns the DOM. On Windows, Edge starts through PowerShell: started from Git Bash
+// (MINGW), Edge goes on as a detached process and its output is lost. The DOM goes to a temp file, not to a pipe.
+function dumpDom(url) {
+  const out = path.join(os.tmpdir(), `docpc-dom-${process.pid}.txt`), fd = fs.openSync(out, 'w');
+  const args = ['--headless=new', '--disable-gpu', `--user-data-dir=${PROFILE}`, '--virtual-time-budget=8000', '--dump-dom', url];
+  try {
+    if (process.platform === 'win32') {
+      execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
+        `& ${psQuote(EDGE)} ${args.map(psQuote).join(' ')} | Write-Output`], { stdio: ['ignore', fd, 'ignore'] });
+    } else {
+      execFileSync(EDGE, args, { stdio: ['ignore', fd, 'ignore'] });
+    }
+  } finally { fs.closeSync(fd); }
+  const dom = fs.readFileSync(out, 'utf8');
+  fs.rmSync(out, { force: true });
+  return dom;
+}
 
 // The viewer loads the diagram, then draw.io's own SVG export (graph.getSvg) goes into a <textarea>, so --dump-dom
 // prints it as text.
@@ -31,10 +53,9 @@ function exportDrawio(names) {
   fs.mkdirSync(src('figures'), { recursive: true });
   for (const name of names) {
     fs.writeFileSync(tmp, viewerPage(fs.readFileSync(src('drawio', `${name}.drawio`), 'utf8')));
-    const dom = execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--virtual-time-budget=8000', '--dump-dom', 'file:///' + tmp.replace(/\\/g, '/')],
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const dom = dumpDom('file:///' + tmp.replace(/\\/g, '/'));
     const m = dom.match(/<textarea id="out">([\s\S]*?)<\/textarea>/), svg = m && unescapeXml(m[1]);
-    if (!svg || !svg.startsWith('<svg')) { console.error(`${name}: no SVG from the viewer (check the internet connection)`); failed++; continue; }
+    if (!svg || !svg.startsWith('<svg')) { console.error(`${name}: ${NO_SVG}`); failed++; continue; }
     const out = forWord(svg);
     fs.writeFileSync(src('figures', `${name}.svg`), out);
     console.log(`figures/${name}.svg from draw.io (${out.match(/width="([^"]+)"/)[1]} x ${out.match(/height="([^"]+)"/)[1]})`);

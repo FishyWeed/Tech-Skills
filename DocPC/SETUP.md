@@ -44,7 +44,16 @@ In this file, `<skill>` is the folder that holds this file.
 4. **Ask about the writing style.** If the profile folder has writing-style files, record their names. If not, record
    "ASD-STE100 Simplified Technical English".
 
-5. **Option 2 only: break down the university's documents.**
+5. **Choose one terminal for the pipelines.** DocPC runs all its commands in one terminal, so that each run works the
+   same way. If the user's AI profile names a terminal for this operating system (for example in `tools/local.md`),
+   use it and tell the user. If not, ask, with these options (more than one is allowed: the first one is the default,
+   and the others are only for the jobs that the user names):
+   - Windows: 1. PowerShell (recommended: the Word, Excel and Edge steps run in it)  2. Command Prompt  3. Git Bash
+     4. Other
+   - macOS: 1. zsh in Terminal (recommended)  2. bash  3. Other
+   - Linux: 1. bash (recommended)  2. zsh  3. Other
+
+6. **Option 2 only: break down the university's documents.**
    1. Ask for the name of the university.
    2. Ask the user for a sample of the typical documentation: a lecturer's template, a past document or a sample
       document (`.docx`, `.doc` or `.pdf`). Also ask for samples of the usual forms, if there are any (meeting minutes,
@@ -73,10 +82,10 @@ In this file, `<skill>` is the folder that holds this file.
    | Excel forms | The template and the cells to fill | The `.xlsx` template |
    | Other forms | Declarations, feedback forms, test scripts | A sample of each |
 
-6. **Write `<skill>/local/setup.md`** in the format below. Write only what the user gave or what you found in the samples.
+7. **Write `<skill>/local/setup.md`** in the format below. Write only what the user gave or what you found in the samples.
    Write "not given" for the rest.
 
-7. **Tell the user that the setup is done.** Show the file. Tell the user to type `/docpc` (or to ask for documentation)
+8. **Tell the user that the setup is done.** Show the file. Tell the user to type `/docpc` (or to ask for documentation)
    to start a document. To change the setup, the user asks to run the setup again.
 
 ## Format of `local/setup.md`
@@ -87,6 +96,7 @@ In this file, `<skill>` is the folder that holds this file.
 Option: clean slate | university
 Date: <date of the setup>
 Platform: <operating system>; Word: yes | no; Excel: yes | no; Node.js: <version>; Edge or Chrome: yes | no
+Terminal: <the default terminal> (from the AI profile | chosen in the setup); others: <terminal: job> | none
 
 ## User details
 Source: profile folder <path> | local/me.md | chat

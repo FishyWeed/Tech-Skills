@@ -12,11 +12,13 @@ $b = (Resolve-Path $Source).Path
 $cfg = Get-Content "$b\screens.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $edge = if ($env:EDGE) { $env:EDGE } else { 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' }
 $tmp = [IO.Path]::Combine($b, 'render'); New-Item -ItemType Directory -Force $tmp, ([IO.Path]::Combine($b, 'figures')) | Out-Null
+# A profile of its own, so that an Edge window that is open cannot take over the headless run.
+$edgeProfile = [IO.Path]::Combine([IO.Path]::GetTempPath(), 'docpc-edge')
 
 function Shoot([string]$url, [int]$w, [int]$h, [string]$png, [int]$wait) {
   # Edge writes log lines to stderr; Windows PowerShell 5.1 would stop on them with 'Stop'.
   $ErrorActionPreference = 'Continue'
-  & $edge --headless=new --disable-gpu --hide-scrollbars "--window-size=$w,$h" "--virtual-time-budget=$wait" "--screenshot=$png" $url 2>$null | Out-Null
+  & $edge --headless=new --disable-gpu "--user-data-dir=$edgeProfile" --hide-scrollbars "--window-size=$w,$h" "--virtual-time-budget=$wait" "--screenshot=$png" $url 2>$null | Out-Null
   for ($i = 0; $i -lt 50 -and -not (Test-Path $png); $i++) { Start-Sleep -Milliseconds 100 }
   if (-not (Test-Path $png)) { throw "no screenshot from Edge for $url" }
 }

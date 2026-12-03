@@ -30,13 +30,18 @@ Each output is its own pipeline. One command runs all of its steps and ends with
 
 ## How it works
 
+![How DocPC works](docs/workflow.drawio.svg)
+
+The diagram is a draw.io file: open `docs/workflow.drawio.svg` in draw.io to edit it.
+
 1. **Setup (first run only).** The skill runs its setup (`SETUP.md`). It checks your computer and asks you to choose:
    - **Clean slate:** generic defaults. You give no files.
    - **University:** you give a sample of your university's usual documents (a lecturer's template or a past
      document). The skill lists the parts that you must give, such as the logo, and records what all your
      university's documents share. A module's own template, cover and forms stay in that project's `Inputs/` folder.
 
-   The setup writes `local/setup.md`, can keep your details in `local/me.md`, and keeps your logo and signature in
+   The setup also picks one terminal for all commands (on Windows, PowerShell is recommended), or takes the one that
+   your AI profile names. The setup writes `local/setup.md`, can keep your details in `local/me.md`, and keeps your logo and signature in
    `local/assets/`. Git ignores `local/`, so your details stay on your computer. To change the setup later, ask the
    skill to run the setup again.
 2. **Folders.** For each document, the skill asks where to write it: in a new folder, or in the folder the chat runs
@@ -119,6 +124,7 @@ Fill the Excel forms by hand. Support for LibreOffice on macOS and Linux is a fu
 | `local/` | Made by the setup, and ignored by git: `setup.md` (your choices), `me.md` (your details, if you ask) and `assets/` (your signature and logo; no project files). The skill uses the assets only when you ask. |
 | `run.js`, `package.json` | The runner of the pipelines, and the one package that they need (`docx`). |
 | `pipelines/` | One folder for each pipeline: its scripts, its `pipeline.js` (the steps in order) and `example/` (the data files that `run.js init` copies into `Source/`). The pipelines are `text`, `pseudocode`, `design`, `charts`, `wireframes`, `screenshots`, `test`, `minutes`, `excel`, `assemble` and `check`. |
+| `docs/` | `workflow.drawio.svg`: the diagram in this README (a draw.io file). |
 | `lib/` | The parts that the pipelines share: paths, SVG drawing, SVG to draw.io, the draw.io export, the project plan, XML text, Word form parts, the Word PDF export and the Windows PDF engine. |
 
 ## License

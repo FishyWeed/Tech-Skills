@@ -19,6 +19,8 @@ In this file, `<skill>` is the folder that holds this file.
   overwrites the hand edits. Back up a file before you overwrite it.
 - **Use the signature (the file that `<skill>/local/setup.md` names) only when the user allows it for that form.** Use
   the files in `<skill>/local/assets/` only when the user asks or the setup says that the document needs them.
+- **Run every command in the terminal that `<skill>/local/setup.md` names** ("Terminal:"). Use another terminal only for
+  a job that the setup names, or when the user asks. If the setup names none, follow step 5 of `SETUP.md` first.
 - **`<skill>/local/` holds only the user's details and the university's common assets** (logo, signature). Never copy
   the files or facts of one module or project into it. They stay in that project's `Inputs/` and `Source/` folders.
 - **Word and Excel safety:**
