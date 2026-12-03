@@ -47,8 +47,6 @@ same thing.
 
 ![How a TidyLint run works](docs/workflow.drawio.svg)
 
-The diagram is a draw.io file: open `docs/workflow.drawio.svg` in draw.io to edit it.
-
 ```text
 Start                          Passes (each one is a reviewable step)          Finish
 -----                          --------------------------------------          ------
