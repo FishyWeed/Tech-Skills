@@ -11,8 +11,6 @@ first. The skills sit on top of it, and each one does one job.
 
 ![How the skills fit together: the AI profile is the base, CTX-PLINE keeps the project memory and the skills run on top](my-ai-workflow.drawio.svg)
 
-The diagram is a draw.io file: open `.github/my-ai-workflow.drawio.svg` in draw.io to edit it.
-
 ### The folders
 
 ```
@@ -43,9 +41,6 @@ My AI Profile/                 the base: every AI tool reads it first (AI_PROFIL
     ├── CTX-PLINE/             2. the memory of each project
     ├── TidyLint/              3. cleans up code
     └── DocPC/                 4. builds documents
-
-<each project>/
-└── .ctx/                      CTX-PLINE memory (or .claude/context/): decisions, facts, tasks and issues
 ```
 
 ### How I built it
